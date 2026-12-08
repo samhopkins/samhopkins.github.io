@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Build a Class</title>
+<meta name="claude:search" content="Let's Build a Class is a pixel-art decision game about designing the logistics of a large algorithms course under a TA-time budget. You answer seven questions about problem sets, check-ins, grading and recitation while a syllabus fills in on a yellow legal pad and a TA time-o-meter fills up. It is drawn as a green chalkboard with chunky pixel panels and small animated scenes. It is a short single-player strategy game with three ways to lose and a semester report at the end.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="board">
+  <main class="app" id="app">
+
+    <!-- 1. START -->
+    <section class="screen start" id="screen-start" aria-labelledby="start-title">
+      <h1 class="title" id="start-title" tabindex="-1">LET'S BUILD A <span class="title__pop">CLASS!</span></h1>
+      <div class="start__copy">
+        <p class="lede"><span><span class="num">15</span> TA minutes per student per week.</span> <span>And the students all have Claude.</span></p>
+        <button type="button" class="btn btn--primary btn--xl" id="btn-start">START</button>
+      </div>
+      <figure class="scene start__scene">
+        <canvas id="scene-start" width="256" height="120" role="img" aria-label="Pixel art of a lecture hall."></canvas>
+      </figure>
+    </section>
+
+    <!-- 2. PLAY -->
+    <section class="screen play" id="screen-play" aria-label="Build the syllabus" hidden>
+
+      <aside class="panel meter" id="meter" aria-labelledby="meter-title">
+        <h2 class="meter__title" id="meter-title">TA TIME-O-METER</h2>
+        <p class="meter__readout"><b class="meter__num" id="meter-used">0</b><b class="meter__num meter__would" id="meter-would" hidden></b> <span class="meter__of" id="meter-of">/ 15 min</span></p>
+        <!-- ui.js adds the gauge and its swatch row here -->
+      </aside>
+
+      <div class="q" id="q">
+        <div class="q__bar">
+          <button type="button" class="btn btn--small" id="btn-back">Back</button>
+          <div class="pips" id="pips" role="img" aria-label="Decision 1 of 7"></div>
+        </div>
+        <article class="panel card" id="q-card" tabindex="-1">
+          <div class="ask">
+            <canvas class="ask__face" id="face" width="16" height="16" role="img" aria-label="The head TA"></canvas>
+            <div class="ask__text">
+              <h2 class="ask__prompt" id="q-prompt"></h2>
+              <p class="ask__hint" id="q-hint" hidden></p>
+            </div>
+          </div>
+          <div class="opts" id="opts"></div>
+        </article>
+      </div>
+
+      <aside class="panel pad" id="pad" aria-label="Syllabus"></aside>
+    </section>
+
+    <!-- 3. GAME OVER -->
+    <section class="screen over" id="screen-over" aria-labelledby="over-stamp over-title" hidden>
+      <div class="tv">
+        <figure class="scene">
+          <canvas id="scene-over" width="256" height="120" role="img" aria-label="Pixel art of the class going wrong."></canvas>
+        </figure>
+        <h1 class="tv__stamp" id="over-stamp" tabindex="-1">GAME OVER</h1>
+      </div>
+      <div class="over__text">
+        <h2 class="over__title" id="over-title"></h2>
+        <div class="actions">
+          <button type="button" class="btn btn--primary" id="btn-restart">Start over</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. END -->
+    <section class="screen end" id="screen-end" aria-labelledby="end-title" hidden>
+      <h1 class="sr-only" id="end-title" tabindex="-1">Semester report</h1>
+      <div class="end__side">
+        <figure class="scene end__scene">
+          <canvas id="scene-end" width="256" height="120" role="img" aria-label="Pixel art of the class at the end of the semester."></canvas>
+        </figure>
+        <div class="actions end__actions">
+          <button type="button" class="btn btn--primary" id="btn-again">Play again</button>
+        </div>
+      </div>
+      <section class="list list--good" aria-labelledby="good-title">
+        <h2 class="list__title" id="good-title"><span class="mark mark--plus" aria-hidden="true"></span>What worked</h2>
+        <ul class="list__items" id="end-good"></ul>
+      </section>
+      <section class="list list--bad" aria-labelledby="bad-title">
+        <h2 class="list__title" id="bad-title"><span class="mark mark--minus" aria-hidden="true"></span>What it cost</h2>
+        <ul class="list__items" id="end-bad"></ul>
+      </section>
+    </section>
+
+  </main>
+
+  <div class="tray" aria-hidden="true">
+    <span class="stick stick--a"></span><span class="stick stick--b"></span><span class="stick stick--c"></span><span class="eraser"></span>
+  </div>
+</div>
+
+<p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
+
+<!-- a cost that shows itself mid-game -->
+<dialog class="alert" id="alert" aria-labelledby="alert-list">
+  <ul class="alert__list" id="alert-list"></ul>
+  <button type="button" class="btn btn--primary" id="btn-alert-ok">OK</button>
+</dialog>
+
+<script src="model.js"></script>
+<script src="scenes.js"></script>
+<script src="ui.js"></script>
+<!-- web fonts load last so a slow font server cannot hold up the game -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+</body>
+</html>
