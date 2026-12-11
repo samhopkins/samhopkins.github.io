@@ -15,7 +15,7 @@ Current:
 
 - [Prashanti Anderson](https://prashantianderson.github.io/) (PhD)
 - [Amit Rajaraman](https://amitrajaraman.github.io/) (PhD)
-- [Ittai Rubinstein](https://ittairubinstein.bitbucket.io/) (PhD)
+- [Ittai Rubinstein](https://ittai-rubinstein.github.io/) (PhD)
 - [Inimai Subramanian](https://inimai-s.github.io/) (MEng)
 - Sofia Dominguez (Undergraduate)
 - Amy He (Undergraduate)
